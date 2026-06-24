@@ -1,10 +1,25 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import Cabecera from './componentes/Cabecera';
 import Balance from './componentes/Balance';
 import Transaccion from './componentes/Transacion';
 import Historial from './componentes/Historial';
+import Footer from './componentes/Footer';
+import BotonDark from './componentes/BotonDark';
 import { compile } from 'tailwindcss';
 function App() {
+
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
+
+  const botonDark = () => setIsDarkMode(!isDarkMode);
+
    // FASE 1 - Requerimiento 1: Estado transactions
   const [transactions, setTransactions] = useState([]);
   
@@ -75,7 +90,15 @@ function App() {
           deleteTransaction={deleteTransaction}
         /> 
       </div>
+      <Footer />  
     </div>
+
+    <div className="fixed bottom-6 right-6 flex flex-col gap-1 md:gap-3">
+      <BotonDark isDarkMode={isDarkMode} botonDark={botonDark} />
+
+    </div>
+
+
   </>
 );
 }
